@@ -3,23 +3,330 @@
 
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>WatchZone - Online Watch Store</title>
 
   <!-- Styles -->
   <link rel="stylesheet" href="./assets/css/bootstrap.css" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css" />
-  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
-    rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./assets/css/style.css" />
   <link rel="stylesheet" href="./assets/css/media.css" />
+
+  <style>
+    /* Root variables for light theme */
+    :root {
+      --bg-main: #fff;
+      --bg-header: #f8f9fa;
+      --bg-navbar: #fff;
+      --bg-offcanvas: #f8f9fa;
+      --bg-section: #f0f0f0;
+      --bg-card: #fff;
+      --bg-modal: #fff;
+      --text-main: #222;
+      --text-muted: #555;
+      --text-primary: #1750a6;
+      --text-warning: #ffc107;
+      --text-danger: #dc3545;
+      --text-success: #28a745;
+      --border-color: #dcdcdc;
+      --btn-bg: #222;
+      --btn-color: #fff;
+      --btn-outline-bg: transparent;
+      --btn-outline-color: #222;
+    }
+
+    /* Dark mode variables override */
+    body.dark-mode {
+      --bg-main: #000000;
+      --bg-header: #1c1c1c;
+      --bg-navbar: #000;
+      --bg-offcanvas: #222;
+      --bg-section: #000;
+      --bg-card: #343a40;
+      --bg-modal: #343a40;
+      --text-main: #fff;
+      --text-muted: #bbb;
+      --text-primary: #ffc107;
+      --text-warning: #ffc107;
+      --text-danger: #f0666b;
+      --text-success: #46d364;
+      --border-color: #444;
+      --btn-bg: #ffc107;
+      --btn-color: #000;
+      --btn-outline-bg: transparent;
+      --btn-outline-color: #ffc107;
+    }
+
+    /* General Body and transition */
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      font-family: 'Fira Sans', sans-serif;
+      transition: background-color 0.4s ease, color 0.4s ease;
+      min-height: 100vh;
+    }
+
+    /* Header */
+    header.p-4.text-center.bg-dark.shadow {
+      background-color: var(--bg-header) !important;
+      color: var(--text-main) !important;
+      box-shadow: 0 1px 6px rgba(0, 0, 0, 0.15) !important;
+    }
+
+    /* Navbar */
+    nav.navbar {
+      background-color: var(--bg-navbar) !important;
+      border-bottom: 1px solid var(--border-color) !important;
+    }
+
+    nav.navbar a.navbar-brand {
+      color: var(--text-main) !important;
+    }
+
+    nav.navbar a.navbar-brand:hover {
+      color: var(--text-primary) !important;
+    }
+
+    /* Offcanvas Menu */
+    .offcanvas.offcanvas-start.text-bg-dark {
+      background-color: var(--bg-offcanvas) !important;
+      color: var(--text-main) !important;
+    }
+
+    .offcanvas .btn-close.btn-close-white {
+      filter: var(--dark-filter, none);
+    }
+
+    /* Link colors inside offcanvas */
+    .offcanvas .nav-link {
+      color: var(--text-main) !important;
+    }
+
+    .offcanvas .nav-link:hover {
+      color: var(--text-primary) !important;
+    }
+
+    /* Main container */
+    main.container.py-2 {
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      transition: color 0.4s ease, background-color 0.4s ease;
+    }
+
+    /* Deal of the Day Section */
+    section.py-2.border-top.border-secondary {
+      background-color: var(--bg-section);
+      color: var(--text-main);
+      border-color: var(--border-color) !important;
+    }
+
+    /* Text colors inside deal section */
+    section.py-2 p.lead.text-center.text-secondary {
+      color: var(--text-muted) !important;
+    }
+
+    /* Card Styles */
+    .card.bg-secondary.text-white,
+    .card.bg-secondary.text-white .card-body {
+      background-color: var(--bg-card) !important;
+      color: var(--text-main) !important;
+    }
+
+    .card .btn-light {
+      background-color: var(--btn-bg);
+      color: var(--btn-color);
+      border-color: var(--btn-bg);
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    .card .btn-light:hover,
+    .btn-light:focus {
+      background-color: var(--text-primary);
+      color: var(--bg-main);
+      border-color: var(--text-primary);
+    }
+
+    /* Buttons */
+    .btn-outline-warning {
+      color: var(--text-warning);
+      border-color: var(--text-warning);
+      background-color: var(--btn-outline-bg);
+      transition: background-color 0.3s, color 0.3s;
+    }
+
+    .btn-outline-warning:hover,
+    .btn-outline-warning:focus {
+      background-color: var(--text-warning);
+      color: var(--bg-main);
+    }
+
+    .btn-light {
+      border-radius: 5px;
+    }
+
+    .btn-outline-light {
+      color: var(--text-main);
+      border-color: var(--border-color);
+      background-color: transparent;
+    }
+
+    .btn-outline-light:hover,
+    .btn-outline-light:focus {
+      color: var(--text-primary);
+      border-color: var(--text-primary);
+      background-color: transparent;
+    }
+
+    /* Text and other elements overrides */
+    .text-white {
+      color: var(--text-main) !important;
+    }
+
+    .text-light {
+      color: var(--text-muted) !important;
+    }
+
+    .text-secondary {
+      color: var(--text-muted) !important;
+    }
+
+    .text-warning {
+      color: var(--text-warning) !important;
+    }
+
+    .text-danger {
+      color: var(--text-danger) !important;
+    }
+
+    /* Section bg-dark & text-white */
+    .bg-dark {
+      background-color: var(--bg-section) !important;
+      color: var(--text-main) !important;
+    }
+
+    /* Payment Offers */
+    .payment-bg {
+      background-color: var(--bg-section) !important;
+      color: var(--text-main) !important;
+      border-color: var(--border-color) !important;
+    }
+
+    /* FAQ */
+    .bg-black {
+      background-color: var(--bg-section) !important;
+      color: var(--text-main) !important;
+    }
+
+    .accordion-button.collapsed {
+      background-color: var(--bg-main);
+      color: var(--text-main);
+    }
+
+    .accordion-button {
+      background-color: var(--bg-section);
+      color: var(--text-main);
+    }
+
+    .accordion-body {
+      color: var(--text-main);
+    }
+
+    .accordion-item.FAQ-bg {
+      background-color: var(--bg-section) !important;
+      border-color: var(--border-color) !important;
+    }
+
+    /* Footer */
+    footer.bg-dark.text-center.py-3 {
+      background-color: var(--bg-section) !important;
+      color: var(--text-muted) !important;
+    }
+
+    /* Modal Content */
+    .modal-content {
+      background-color: var(--bg-modal) !important;
+      color: var(--text-main) !important;
+    }
+
+    /* Modal buttons */
+    .btn-secondary {
+      background-color: var(--btn-bg);
+      color: var(--btn-color);
+      border-color: var(--btn-bg);
+    }
+
+    .btn-secondary:hover,
+    .btn-secondary:focus {
+      background-color: var(--text-primary);
+      color: var(--bg-main);
+      border-color: var(--text-primary);
+    }
+
+    /* Review image border */
+    .review-img {
+      border: 2px solid var(--bg-main);
+      transition: border-color 0.4s ease;
+    }
+
+    body.dark-mode .review-img {
+      border-color: var(--bg-section);
+    }
+
+    /* Swiper Navigation Buttons */
+    .swiper-button-next,
+    .swiper-button-prev {
+      color: var(--text-main) !important;
+      transition: color 0.3s ease;
+    }
+
+    /* Theme toggle button */
+    .theme-toggle-btn {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 1050;
+      border-radius: 50%;
+      width: 44px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--btn-bg);
+      color: var(--btn-color);
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 3px 6px rgba(0, 0, 0, 0.15);
+      transition: background-color 0.3s, color 0.3s;
+      font-size: 1.4rem;
+    }
+
+    .theme-toggle-btn:hover {
+      background-color: var(--text-primary);
+      color: var(--bg-main);
+    }
+
+    @media (max-width: 576px) {
+      .theme-toggle-btn {
+        top: 10px;
+        right: 10px;
+        width: 38px;
+        height: 38px;
+        font-size: 1.2rem;
+      }
+    }
+  </style>
 </head>
 
-<body class="bg-black text-white">
+<body class="dark-mode">
+  <!-- Theme Toggle Button -->
+  <button class="theme-toggle-btn" id="themeToggle" aria-label="Toggle dark/light mode" title="Toggle dark/light mode">
+    <i class="ri-sun-fill" id="themeIcon"></i>
+  </button>
+
   <!-- Header -->
   <header class="p-4 text-center bg-dark shadow">
     <h1 class="display-5">WatchZone</h1>
@@ -30,15 +337,9 @@
   <nav class="navbar navbar-expand-lg navbar-dark bg-black border-bottom">
     <div class="container-fluid">
       <a class="navbar-brand" href="#">Home</a>
-      <!-- <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasMenu">.
-        <span class="navbar-toggler-icon"></span> -->
-      </button>
       <a class="navbar-brand" href="#products">Product</a>
-      <!-- <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasMenu">.
-        <span class="navbar-toggler-icon"></span> -->
-      </button>
       <div class="d-md-block d-none"><a class="navbar-brand" href="#reviews">Reviews</a></div>
-      <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasMenu">.
+      <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasMenu">
         <span class="navbar-toggler-icon"></span>
       </button>
     </div>
@@ -48,7 +349,7 @@
   <div class="offcanvas offcanvas-start text-bg-dark" id="offcanvasMenu">
     <div class="offcanvas-header">
       <h5 class="offcanvas-title">Menu</h5>
-      <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas">.</button>
+      <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
     </div>
     <div class="offcanvas-body">
       <ul class="nav flex-column">
@@ -71,50 +372,53 @@
     <section class="py-2 bg-black text-white border-top border-secondary">
       <div class="container">
         <h2 class="mb-3 text-center"><i class="ri-fire-fill text-danger"></i> Deal of the Day</h2>
-        <p class="lead text-center text-secondary">Grab <strong class="text-warning">25% OFF</strong> before midnight!
-        </p>
+        <p class="lead text-center text-secondary">Grab <strong class="text-warning">25% OFF</strong> before midnight!</p>
 
         <div class="row justify-content-center align-items-center g-4 mt-4">
+          <!-- Watch Image -->
           <div class="col-md-5">
-            <img src="./assets/images/watch2.jpg" alt="Deal Watch"
-              class="img-fluid rounded shadow border border-secondary">
+            <img src="./assets/images/watch2.jpg" alt="Crazy Deal Watch"
+              class="img-fluid rounded shadow border border-secondary" />
           </div>
+
+          <!-- Watch Details -->
           <div class="col-md-5">
             <div
               class="bg-dark p-4 rounded shadow-sm border border-secondary h-100 d-flex flex-column justify-content-center">
-              <h4 class="text-warning">Sporty Black</h4>
-              <p class="text-secondary mb-1">Bold, durable, and made for every outfit.</p>
+              <h4 class="text-warning">Crazy Watch</h4>
+              <p class="text-secondary mb-1">Bold, durable, and designed to match any outfit.</p>
+
               <p class="fs-5 mb-3">
-                <span class="text-white fw-bold">Now ₹2,499</span>
+                <span class="text-white fw-bold">Now ₹2,299</span>
                 <!-- <del class="text-muted ms-2">₹3,299</del> -->
               </p>
+
               <a href="https://wa.me/917984328681?text=I'm%20interested%20in%20the%20Deal%20of%20the%20Day%20watch"
-                class="btn btn-outline-warning px-4">
-                Grab Now
-              </a>
-              <p class="text-muted mt-3 mb-0 offer-my">Offer valid till 11:59 PM today</p>
+                class="btn btn-outline-warning px-4">Get the Best Surprise Deal</a>
+
+              <p class="mt-3 mb-0 text-light">Offer valid until 11:59 PM today</p>
+              <p id="countdown" class="text-light mt-2 mb-0"></p>
             </div>
           </div>
         </div>
       </div>
     </section>
+
     <!-- Product Section -->
     <section id="products" class="mb-2">
       <h2>Featured Watches</h2>
       <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
         <!-- Card 1 -->
         <div class="col">
-          <div class="card bg-secondary card-hover text-white h-100 shadow overflow-hidden">
-            <img src="./assets/images/watch-menu/banner.jpg" class="card-img-top overflow-hidden img-fluid"
-              alt="Watch 1">
+          <div class="card bg-secondary text-white h-100 shadow overflow-hidden">
+            <img src="./assets/images/watch-menu/banner.jpg" class="card-img-top overflow-hidden img-fluid" alt="Watch 1" />
             <div class="card-body card-body-bg">
               <h5 class="card-title">SEIKO - WATCH</h5>
               <p class="card-text">Elegant design for all occasions.</p>
               <div class="d-flex gap-3">
-                <button type="button" class="btn btn-light" data-bs-toggle="modal" data-bs-target="#watchModal1">
-                  View More
-                </button>
-                <h3 class="stylish-price m-0 mt-1 pt-1 justify-content-center">Only ₹1299</h3>
+                <button type="button" class="btn btn-light" data-bs-toggle="modal" data-bs-target="#watchModal1">View
+                  More</button>
+                <h3 class="stylish-price m-0 mt-1 pt-1 justify-content-center">Only ₹1199</h3>
               </div>
               <a href="https://wa.me/917984328681?text=I'm%20interested%20in%20your%20Seiko%20watch%20please%20know%20me%20more%20about%20that"
                 class="btn btn-light w-100 mt-3">Buy Now</a>
@@ -124,17 +428,15 @@
 
         <!-- Card 2 -->
         <div class="col">
-          <div class="card bg-secondary text-white card-hover h-100 shadow overflow-hidden">
-            <img src="./assets/images/fav/patek-maini.webp" class="card-img-top overflow-hidden img-fluid"
-              alt="Watch 2">
+          <div class="card bg-secondary text-white h-100 shadow overflow-hidden">
+            <img src="./assets/images/fav/patek-maini.webp" class="card-img-top overflow-hidden img-fluid" alt="Watch 2" />
             <div class="card-body card-body-bg">
               <h5 class="card-title">PATEK - WATCH</h5>
               <p class="card-text">Timeless style and sophistication.</p>
               <div class="d-flex gap-3">
-                <button type="button" class="btn btn-light" data-bs-toggle="modal" data-bs-target="#watchModal2">
-                  View More
-                </button>
-                <h3 class="stylish-price m-0 mt-1 pt-1 justify-content-center">Only ₹1299</h3>
+                <button type="button" class="btn btn-light" data-bs-toggle="modal" data-bs-target="#watchModal2">View
+                  More</button>
+                <h3 class="stylish-price m-0 mt-1 pt-1 justify-content-center">Only ₹1199</h3>
               </div>
               <a href="https://wa.me/917984328681?text=I'm%20interested%20in%20EPatek%20watch%20please%20know%20me%20more%20about%20that"
                 class="btn btn-light w-100 mt-3">Buy Now</a>
@@ -144,124 +446,66 @@
 
         <!-- Card 3 -->
         <div class="col">
-          <div class="card bg-secondary text-white card-hover h-100 shadow overflow-hidden">
-            <img src="./assets/images/watch-menu/unino-main.jpg" class="card-img-top overflow-hidden img-fluid"
-              alt="Watch 3">
+          <div class="card bg-secondary text-white h-100 shadow overflow-hidden">
+            <img src="./assets/images/watch-menu/unino-main.jpg" class="card-img-top overflow-hidden img-fluid" alt="Watch 3" />
             <div class="card-body card-body-bg">
               <h5 class="card-title">Union - Watch</h5>
               <p class="card-text">For the adventurous and bold.</p>
               <div class="d-flex gap-3">
-                <button type="button" class="btn btn-light" data-bs-toggle="modal" data-bs-target="#watchModal3">
-                  View More
-                </button>
-                <h3 class="stylish-price m-0 mt-1 pt-1 justify-content-center">Only ₹1299</h3>
+                <button type="button" class="btn btn-light" data-bs-toggle="modal" data-bs-target="#watchModal3">View
+                  More</button>
+                <h3 class="stylish-price m-0 mt-1 pt-1 justify-content-center">Only ₹1199</h3>
               </div>
               <a href="https://wa.me/917984328681?text=I'm%20interested%20in%20union%20watch%20please%20know%20me%20more%20about%20that"
                 class="btn btn-light w-100 mt-3">Buy Now</a>
             </div>
           </div>
         </div>
-
-        <!-- <div class="col">
-          <div class="card bg-secondary text-white h-100 shadow overflow-hidden ">
-            <img src="./assets/images/watch1.jpg" class="card-img-top overflow-hidden img-fluid" alt="Watch 1" />
-            <div class="card-body card-body-bg">
-              <h5 class="card-title">Classic Silver</h5>
-              <p class="card-text">Elegant design for all occasions.</p>
-              <div class="d-flex gap-3">
-                <button type="button" class="btn btn-light" data-bs-toggle="modal" data-bs-target="#staticBackdrop">
-                  view More
-                </button>
-                <a href="https://wa.me/917984328681?text=I'm%20interested%20in%20Classic%20Silver"
-                  class="btn btn-light">Buy Now</a>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="col">
-          <div class="card bg-secondary text-white h-100 shadow overflow-hidden ">
-            <img src="./assets/images/watch2.jpg" class="card-img-top overflow-hidden img-fluid" alt="Watch 2" />
-            <div class="card-body card-body-bg">
-              <h5 class="card-title">Sporty Black</h5>
-              <p class="card-text">Modern and bold for every outfit.</p>
-              <div class="d-flex gap-3">
-                <button type="button" class="btn btn-light" data-bs-toggle="modal" data-bs-target="#staticBackdrop">
-                  view More
-                </button>
-                <a href="https://wa.me/917984328681?text=I'm%20interested%20in%20Classic%20Silver"
-                  class="btn btn-light">Buy Now</a>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="col">
-          <div class="card bg-secondary text-white h-100 shadow overflow-hidden ">
-            <img src="./assets/images/watch3.jpg" class="card-img-top overflow-hidden img-fluid" alt="Watch 3" />
-            <div class="card-body card-body-bg">
-              <h5 class="card-title">Luxury Gold</h5>
-              <p class="card-text">Shine bright with elegance.</p>
-              <div class="d-flex gap-3">
-                <button type="button" class="btn btn-light" data-bs-toggle="modal" data-bs-target="#staticBackdrop">
-                  view More
-                </button>
-                <a href="https://wa.me/917984328681?text=I'm%20interested%20in%20Classic%20Silver"
-                  class="btn btn-light">Buy Now</a>
-              </div>
-            </div>
-          </div>
-        </div> -->
       </div>
     </section>
+
     <!-- Review Section -->
     <section id="reviews" class="text-center container py-5">
       <h2>Customer Reviews</h2>
       <div class="swiper mySwiper">
         <div class="swiper-wrapper">
-          <!-- Slide 1 -->
+          <!-- Reviews slides... (unchanged) -->
           <div class="swiper-slide">
             <p>"Amazing quality and fast delivery!"</p>
             <div class="d-flex align-items-center justify-content-center pt-2">
               <img src="./assets/images/reviwe1.webp" class="review-img" alt="Jane Doe" />
               <div>
                 <h5 class="mb-0">Prexa Parekh</h5>
-                <!-- <small class="text-secondary">CEO, Example Company</small> -->
               </div>
             </div>
           </div>
-          <!-- Slide 2 -->
           <div class="swiper-slide">
             <p>"durable watches. Highly recommend!"</p>
             <div class="d-flex align-items-center justify-content-center pt-2">
               <img src="./assets/images/rewiwe2.jpg" class="review-img" alt="June Doe" />
               <div>
                 <h5 class="mb-0">Roshan pal</h5>
-                <!-- <small class="text-secondary">Designer, Creative Studio</small> -->
               </div>
             </div>
           </div>
-          <!-- Slide 3 -->
           <div class="swiper-slide">
             <p>"Purchased it for my brother, and he won’t stop raving about it!"</p>
             <div class="d-flex align-items-center justify-content-center pt-2">
               <img src="./assets/images/review3.jpg" class="review-img" alt="John Doe" />
               <div>
                 <h5 class="mb-0">Meet Patel</h5>
-                <!-- <small class="text-secondary">Developer, TechCorp</small> -->
               </div>
             </div>
           </div>
-          <!-- Slide 4 -->
           <div class="swiper-slide">
             <p>"Wasn’t sure at first, but once I tried it, I was genuinely impressed!"</p>
             <div class="d-flex align-items-center justify-content-center pt-2">
               <img src="./assets/images/review4.jpg" class="review-img" alt="John Doe" />
               <div>
                 <h5 class="mb-0">Dr. Vockes</h5>
-                <!-- <small class="text-secondary">Developer, TechCorp</small> -->
               </div>
             </div>
           </div>
-          <!-- Slide 5 -->
           <div class="swiper-slide">
             <p>"I gifted it to my partner, and it instantly became his favorite!"</p>
             <div class="d-flex align-items-center justify-content-center pt-2">
@@ -269,18 +513,17 @@
                 alt="John Doe" />
               <div>
                 <h5 class="mb-0">Rankl kusin</h5>
-                <!-- <small class="text-secondary">Developer, TechCorp</small> -->
               </div>
             </div>
           </div>
-          <!-- Add more slides as needed -->
         </div>
         <!-- Navigation buttons -->
         <div class="swiper-button-next text-white"></div>
         <div class="swiper-button-prev text-white"></div>
-        <!-- <div class="swiper-pagination mt-3"></div> -->
       </div>
     </section>
+
+    <!-- Why Choose WatchZone -->
     <section class="py-5 bg-dark WatchZone-bg text-white text-center">
       <div class="container">
         <h2>Why Choose WatchZone?</h2>
@@ -308,12 +551,13 @@
         </div>
       </div>
     </section>
+
     <!-- Our Story Section -->
     <section id="about" class="py-5 bg-black text-white">
       <div class="container">
         <div class="row align-items-center g-4">
           <div class="col-md-6">
-            <img src="./assets/images/OUR-STORY.png" alt="Our Story" class="img-fluid rounded shadow">
+            <img src="./assets/images/OUR-STORY.png" alt="Our Story" class="img-fluid rounded shadow" />
           </div>
           <div class="col-md-6">
             <h2>Our Story</h2>
@@ -336,7 +580,48 @@
         </div>
       </div>
     </section>
-    <!-- Payment & Offer Section -->
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-5 section-background-color text-white mt-5">
+      <div class="container">
+        <h2 class="text-center mb-4">Contact Us</h2>
+        <div class="row g-4">
+          <!-- Contact Form -->
+          <div class="col-md-6">
+            <form>
+              <div class="mb-3">
+                <label for="name" class="form-label">Name</label>
+                <input type="text" class="form-control" id="name" placeholder="Your Name" required />
+              </div>
+              <div class="mb-3">
+                <label for="email" class="form-label">Email</label>
+                <input type="email" class="form-control" id="email" placeholder="Your Email" required />
+              </div>
+              <div class="mb-3">
+                <label for="message" class="form-label">Message</label>
+                <textarea class="form-control" id="message" rows="4" placeholder="Your Message" required></textarea>
+              </div>
+              <button type="submit" class="btn btn-light">Send Message</button>
+            </form>
+          </div>
+          <!-- Contact Info -->
+          <div class="col-md-6">
+            <div class="p-4 bg-touch rounded h-100 contact-info">
+              <h4>Get in Touch</h4>
+              <p>Email: umiya.stores1@gmail.com</p>
+              <p>Phone: +91 79843 28681</p>
+              <p>Location: Surat, Gujrat, India</p>
+              <div class="mt-3">
+                <a href="https://wa.me/917984328681?text=Hi%21%20I%E2%80%99m%20interested%20in%20your%20products.%20Can%20you%20share%20more%20info%20about%20your%20business%3F"
+                  class="btn btn-success me-2">WhatsApp Us</a>
+                <a href="#home" class="btn btn-outline-light">Back to Top</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Secure Payments & Offers Section -->
     <section class="py-5 bg-dark payment-bg text-white border-top border-secondary mt-5">
       <div class="container text-center">
@@ -344,11 +629,9 @@
         <p class="lead">We support multiple trusted payment options for a seamless experience.</p>
 
         <div class="d-flex justify-content-center align-items-center gap-4 flex-wrap my-4">
-          <img src="./assets/images/google-pay-icon-removebg-preview.png" alt="GPay" height="40">
-          <img src="./assets/images/b2e1af76fbbe9bc446544b8fa71b37b1-removebg-preview.png" alt="PhonePe" height="40">
-          <!-- <img src="./assets/images/free-upi-2085056-1747946-removebg-preview.png" alt="Paytm" height="40"> -->
-          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/Visa.svg/256px-Visa.svg.png" alt="Visa"
-            height="40">
+          <img src="./assets/images/google-pay-icon-removebg-preview.png" alt="GPay" height="40" />
+          <img src="./assets/images/b2e1af76fbbe9bc446544b8fa71b37b1-removebg-preview.png" alt="PhonePe" height="40" />
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/Visa.svg/256px-Visa.svg.png" alt="Visa" height="40" />
         </div>
         <div class="bg-warning text-dark p-4 rounded shadow-sm d-inline-block">
           <h4 class="mb-1">🎁 15% OFF on Prepaid Orders!</h4>
@@ -357,7 +640,8 @@
         <p class="mt-3 text-secondary">Cash on Delivery is available but does not include the discount.</p>
       </div>
     </section>
-    <!-- FAQ Section (Dark Theme + Classic Accordion) -->
+
+    <!-- FAQ Section -->
     <section class="py-5 bg-black text-white">
       <div class="container">
         <h2 class="text-center mb-4">FAQs</h2>
@@ -405,82 +689,16 @@
               </div>
             </div>
           </div>
-
         </div>
       </div>
     </section>
-    <!-- Contact Section -->
-    <section id="contact" class="py-5 section-background-color text-white mt-5">
-      <div class="container">
-        <h2 class="text-center mb-4">Contact Us</h2>
-        <div class="row g-4">
-          <!-- Contact Form -->
-          <div class="col-md-6">
-            <form>
-              <div class="mb-3">
-                <label for="name" class="form-label">Name</label>
-                <input type="text" class="form-control" id="name" placeholder="Your Name" required />
-              </div>
-              <div class="mb-3">
-                <label for="email" class="form-label">Email</label>
-                <input type="email" class="form-control" id="email" placeholder="Your Email" required />
-              </div>
-              <div class="mb-3">
-                <label for="message" class="form-label">Message</label>
-                <textarea class="form-control" id="message" rows="4" placeholder="Your Message" required></textarea>
-              </div>
-              <button type="submit" class="btn btn-light">Send Message</button>
-            </form>
-          </div>
-          <!-- Contact Info -->
-          <div class="col-md-6">
-            <div class="p-4 bg-touch rounded h-100 contact-info">
-              <h4>Get in Touch</h4>
-              <p>Email: umiya.stores1@gmail.com</p>
-              <p>Phone: +91 79843 28681</p>
-              <p>Location: Surat, Gujrat, India</p>
-              <div class="mt-3">
-                <a href="https://wa.me/917984328681?text=Hi%21%20I%E2%80%99m%20interested%20in%20your%20products.%20Can%20you%20share%20more%20info%20about%20your%20business%3F"
-                  class="btn btn-success me-2">
-                  WhatsApp Us
-                </a>
-                <a href="#home" class="btn btn-outline-light">Back to Top</a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-    <!-- FAQ Section -->
-    </section>
-    <!-- Contact Section -->
-    </section>
-    <!-- 🔽 Add "As Seen On" Section Here -->
-    <!-- <section class="py-5 bg-black text-white border-top border-secondary">
-  <div class="container text-center">
-    <h2 class="mb-4">As Seen On</h2>
-    <p class="text-secondary mb-4">Trusted by media and influencers across India</p>
-    
-    <div class="d-flex justify-content-center align-items-center gap-4 flex-wrap">
-      <img src="./assets/images/featured-logo1.png" alt="Logo 1" height="40">
-      <img src="./assets/images/featured-logo2.png" alt="Logo 2" height="40">
-      <img src="./assets/images/featured-logo3.png" alt="Logo 3" height="40">
-      <img src="./assets/images/featured-logo4.png" alt="Logo 4" height="40">
-    </div>
-    
-    <p class="mt-4 text-secondary">We’re proud to be recognized by top publications and fashion influencers.</p>
-  </div>
-</section> -->
-
-    <!-- Footer -->
-    <!-- <footer class="bg-dark text-center py-3">
-  <p>&copy; 2025 WatchZone. All rights reserved.</p>
-</footer> -->
   </main>
+
   <!-- Footer -->
   <footer class="bg-dark text-center py-3">
     <p>&copy; 2025 WatchZone. All rights reserved.</p>
   </footer>
+
   <!-- Modal 1 -->
   <div class="modal fade" id="watchModal1" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
     aria-labelledby="watchModalLabel1" aria-hidden="true">
@@ -488,7 +706,7 @@
       <div class="modal-content">
         <div class="modal-header">
           <h5 class="modal-title" id="watchModalLabel1">Our Watch Collection</h5>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
         <div class="modal-body">
           <!-- Modal 1 Content -->
@@ -497,25 +715,25 @@
               <div class="col-12 col-md-6">
                 <div class="ratio ratio-4x3">
                   <img src="./assets/images/watch-menu/Seiko-Astron-Deep-night-5X-GPS-Solar-Chronograph-SSH155J1-2.jpg"
-                    alt="Watch 1" class="img-fluid rounded shadow object-fit-cover">
+                    alt="Watch 1" class="img-fluid rounded shadow object-fit-cover" />
                 </div>
               </div>
               <div class="col-12 col-md-6">
                 <div class="ratio ratio-4x3">
-                  <img src="./assets/images/watch-menu/Seiko-Astron-Deep-night-5X-GPS-Solar-Chronograph-SSH155J1-3.jpeg"
-                    alt="Watch 2" class="img-fluid rounded shadow object-fit-cover">
+                  <img src="./assets/images/watch-menu/Seiko-Astron-Deep-night-5X-GPS-Solar-Chronograph-SSH155J1-3.jpeg" alt="Watch 2"
+                    class="img-fluid rounded shadow object-fit-cover" />
                 </div>
               </div>
               <div class="col-12 col-md-6">
                 <div class="ratio ratio-4x3">
-                  <img src="./assets/images/watch-menu/Seiko-Astron-Deep-night-5X-GPS-Solar-Chronograph-SSH155J1-5.jpeg"
-                    alt="Watch 3" class="img-fluid rounded shadow object-fit-cover">
+                  <img src="./assets/images/watch-menu/Seiko-Astron-Deep-night-5X-GPS-Solar-Chronograph-SSH155J1-5.jpeg" alt="Watch 3"
+                    class="img-fluid rounded shadow object-fit-cover" />
                 </div>
               </div>
               <div class="col-12 col-md-6">
                 <div class="ratio ratio-4x3">
-                  <img src="./assets/images/watch-menu/Seiko-Astron-Deep-night-5X-GPS-Solar-Chronograph-SSH155J1-6.jpeg"
-                    alt="Watch 4" class="img-fluid rounded shadow object-fit-cover">
+                  <img src="./assets/images/watch-menu/Seiko-Astron-Deep-night-5X-GPS-Solar-Chronograph-SSH155J1-6.jpeg" alt="Watch 4"
+                    class="img-fluid rounded shadow object-fit-cover" />
                 </div>
               </div>
             </div>
@@ -535,7 +753,7 @@
       <div class="modal-content">
         <div class="modal-header">
           <h5 class="modal-title" id="watchModalLabel2">Our Watch Collection</h5>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
         <div class="modal-body">
           <!-- Modal 2 Content -->
@@ -543,32 +761,28 @@
             <div class="row g-4">
               <div class="col-12 col-md-6">
                 <div class="ratio ratio-4x3">
-                  <img
-                    src="./assets/images/fav/1684431427_171_znakomstvo-s-novym-hronografom-patek-philippe-aquanaut-5968r.jpg.webp"
-                    alt="Watch 1" class="img-fluid rounded shadow object-fit-cover">
+                  <img src="./assets/images/fav/1684431427_171_znakomstvo-s-novym-hronografom-patek-philippe-aquanaut-5968r.jpg.webp"
+                    alt="Watch 1" class="img-fluid rounded shadow object-fit-cover" />
                 </div>
               </div>
               <div class="col-12 col-md-6">
                 <div class="ratio ratio-4x3">
-                  <img
-                    src="./assets/images/fav/1684431427_787_znakomstvo-s-novym-hronografom-patek-philippe-aquanaut-5968r.jpg.webp"
-                    alt="Watch 2" class="img-fluid rounded shadow object-fit-cover">
+                  <img src="./assets/images/fav/1684431427_787_znakomstvo-s-novym-hronografom-patek-philippe-aquanaut-5968r.jpg.webp"
+                    alt="Watch 2" class="img-fluid rounded shadow object-fit-cover" />
                 </div>
               </div>
               <div class="col-12 col-md-6">
                 <div class="ratio ratio-4x3">
-                  <img
-                    src="./assets/images/fav/1684431427_808_znakomstvo-s-novym-hronografom-patek-philippe-aquanaut-5968r.jpg.webp"
-                    alt="Watch 1" class="img-fluid rounded shadow object-fit-cover">
+                  <img src="./assets/images/fav/1684431427_808_znakomstvo-s-novym-hronografom-patek-philippe-aquanaut-5968r.jpg.webp"
+                    alt="Watch 1" class="img-fluid rounded shadow object-fit-cover" />
                 </div>
               </div>
               <div class="col-12 col-md-6">
                 <div class="ratio ratio-4x3">
                   <img src="./assets/images/fav/znakomstvo-s-novym-hronografom-patek-philippe-aquanaut-5968r.jpg.webp"
-                    alt="Watch 2" class="img-fluid rounded shadow object-fit-cover">
+                    alt="Watch 2" class="img-fluid rounded shadow object-fit-cover" />
                 </div>
               </div>
-              <!-- Add more images if needed -->
             </div>
           </div>
         </div>
@@ -586,7 +800,7 @@
       <div class="modal-content">
         <div class="modal-header">
           <h5 class="modal-title" id="watchModalLabel3">Our Watch Collection</h5>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
         <div class="modal-body">
           <!-- Modal 3 Content -->
@@ -595,28 +809,25 @@
               <div class="col-12 col-md-6">
                 <div class="ratio ratio-4x3">
                   <img src="./assets/images/watch-menu/Union-Glashutte-Belisar-Chronograph-Sport-4.jpg" alt="Watch 1"
-                    class="img-fluid rounded shadow object-fit-cover">
+                    class="img-fluid rounded shadow object-fit-cover" />
                 </div>
               </div>
               <div class="col-12 col-md-6">
                 <div class="ratio ratio-4x3">
                   <img src="./assets/images/watch-menu/Union-Glashutte-Belisar-Chronograph-Sport-8.jpg" alt="Watch 2"
-                    class="img-fluid rounded shadow object-fit-cover">
+                    class="img-fluid rounded shadow object-fit-cover" />
                 </div>
               </div>
               <div class="col-12 col-md-6">
                 <div class="ratio ratio-4x3">
-                  <img src="./assets/images/watch-menu/1-1.jpg" alt="Watch 1"
-                    class="img-fluid rounded shadow object-fit-cover">
+                  <img src="./assets/images/watch-menu/1-1.jpg" alt="Watch 1" class="img-fluid rounded shadow object-fit-cover" />
                 </div>
               </div>
               <div class="col-12 col-md-6">
                 <div class="ratio ratio-4x3">
-                  <img src="./assets/images/watch-menu/bd0149271605700_5_1 (1).jpeg" alt="Watch 2"
-                    class="img-fluid rounded shadow object-fit-cover">
+                  <img src="./assets/images/watch-menu/bd0149271605700_5_1 (1).jpeg" alt="Watch 2" class="img-fluid rounded shadow object-fit-cover" />
                 </div>
               </div>
-              <!-- Add more images if needed -->
             </div>
           </div>
         </div>
@@ -632,6 +843,7 @@
   <script src="./assets/js/swiper.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
   <script src="./assets/js/script.js"></script>
+
   <script>
     const swiper = new Swiper(".mySwiper", {
       slidesPerView: 1,
@@ -647,11 +859,40 @@
       },
       breakpoints: {
         768: {
-          slidesPerView: 2
+          slidesPerView: 2,
         },
         1024: {
-          slidesPerView: 3
-        }
+          slidesPerView: 3,
+        },
+      },
+    });
+
+    // Theme toggler
+    const themeToggleBtn = document.getElementById('themeToggle');
+    const themeIcon = document.getElementById('themeIcon');
+
+    // Load saved theme from localStorage or default dark-mode
+    if (localStorage.getItem('watchzone-theme') === 'light') {
+      document.body.classList.remove('dark-mode');
+      themeIcon.classList.remove('ri-sun-fill');
+      themeIcon.classList.add('ri-moon-fill');
+    } else {
+      // default to dark-mode
+      document.body.classList.add('dark-mode');
+      themeIcon.classList.remove('ri-moon-fill');
+      themeIcon.classList.add('ri-sun-fill');
+    }
+
+    themeToggleBtn.addEventListener('click', () => {
+      document.body.classList.toggle('dark-mode');
+      if (document.body.classList.contains('dark-mode')) {
+        themeIcon.classList.remove('ri-moon-fill');
+        themeIcon.classList.add('ri-sun-fill');
+        localStorage.setItem('watchzone-theme', 'dark');
+      } else {
+        themeIcon.classList.remove('ri-sun-fill');
+        themeIcon.classList.add('ri-moon-fill');
+        localStorage.setItem('watchzone-theme', 'light');
       }
     });
   </script>
